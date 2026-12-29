@@ -1,0 +1,19 @@
+{
+  "model": "Linear Regression",
+  "feature": "internal_marks",
+  "target": "external_marks",
+  "coefficient": 0.6142084436108356,
+  "intercept": 12.98340187240051,
+  "inputMin": 11.0,
+  "inputMax": 50.0,
+  "outputMin": 2.0,
+  "outputMax": 50.0,
+  "trainingRecords": 4040,
+  "testingRecords": 1008,
+  "mae": 7.4377758328548484,
+  "rmse": 9.18594999509104,
+  "r2": 0.22155143450330017,
+  "baselineMae": 8.536171027817067,
+  "betterThanBaseline": true,
+  "trainedAt": "2026-12-29T13:30:27.636468+00:00"
+}

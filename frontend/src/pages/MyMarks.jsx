@@ -4,7 +4,7 @@ import api from "../services/api";
 function MyMarks() {
   const [marks, setMarks] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadMarks();

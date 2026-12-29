@@ -1,0 +1,562 @@
+/* UEI - ADVANCED ADMINISTRATOR DASHBOARD */
+
+.aad-layout {
+    --aad-bg: #0b1220;
+    --aad-sidebar: #111827;
+    --aad-panel: #151f30;
+    --aad-border: #293548;
+    --aad-text: #f1f5f9;
+    --aad-muted: #94a3b8;
+    --aad-primary: #818cf8;
+
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+    background: var(--aad-bg);
+    color: var(--aad-text);
+    font-family: Inter, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+.aad-layout,
+.aad-layout * {
+    box-sizing: border-box;
+}
+
+/* SIDEBAR */
+
+.aad-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    background: var(--aad-sidebar);
+    border-right: 1px solid var(--aad-border);
+}
+
+.aad-brand {
+    padding: 12px 14px 24px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--aad-border);
+}
+
+.aad-brand h2 {
+    margin: 0;
+    color: #a5b4fc;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.aad-brand p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--aad-muted);
+}
+
+.aad-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.aad-sidebar button {
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.aad-sidebar button:hover {
+    background: #1e293b;
+    color: white;
+}
+
+.aad-sidebar button.active {
+    background: #6366f126;
+    color: #c7d2fe;
+    border-color: #6366f150;
+    font-weight: 700;
+}
+
+.aad-sidebar button.aad-logout {
+    margin-top: auto;
+    background: #ef444419;
+    color: #fca5a5;
+    border: 1px solid #ef444435;
+}
+
+.aad-sidebar button.aad-logout:hover {
+    background: #ef444430;
+}
+
+/* MAIN AREA */
+
+.aad-main {
+    min-width: 0;
+    width: 100%;
+}
+
+.aad-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 28px;
+    background: #111827f5;
+    border-bottom: 1px solid var(--aad-border);
+    backdrop-filter: blur(12px);
+}
+
+.aad-topbar h1 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.aad-topbar p {
+    margin: 5px 0 0;
+    color: var(--aad-muted);
+    font-size: 13px;
+}
+
+.aad-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.aad-content > h2 {
+    font-size: 30px;
+    font-weight: 750;
+    color: #f8fafc;
+    margin: 0;
+}
+
+.aad-updated {
+    color: var(--aad-muted);
+    font-size: 12px;
+    margin: -14px 0 0;
+}
+
+/* BUTTONS */
+
+.aad-topbar button,
+.aad-content button {
+    padding: 11px 17px;
+    color: #ffffff;
+    background: #4f46e5;
+    border: 1px solid #6366f1;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.aad-topbar button:hover,
+.aad-content button:hover {
+    background: #6366f1;
+}
+
+.aad-layout button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.aad-layout button:focus-visible,
+.aad-layout input:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* ANALYTICS PANELS */
+
+.aad-panel {
+    padding: 24px;
+    border: 1px solid var(--aad-border);
+    border-radius: 16px;
+    background: var(--aad-panel);
+    min-width: 0;
+    box-shadow: 0 8px 25px #00000020;
+}
+
+.aad-panel > h2 {
+    color: #f1f5f9;
+    font-size: 18px;
+    font-weight: 650;
+    margin: 0 0 22px;
+}
+
+.aad-panel p {
+    color: var(--aad-muted);
+    font-size: 13px;
+}
+
+.aad-panel p[role="alert"] {
+    color: #fca5a5;
+}
+
+/* METRIC CARDS */
+
+.aad-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(190px, 1fr)
+    );
+    gap: 16px;
+}
+
+.aad-metric {
+    position: relative;
+    min-width: 0;
+    min-height: 125px;
+    padding: 22px;
+    background: #1c283b;
+    border: 1px solid #334155;
+    border-left: 4px solid #818cf8;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #00000020;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.aad-metric:nth-child(4n + 2) {
+    border-left-color: #38bdf8;
+}
+
+.aad-metric:nth-child(4n + 3) {
+    border-left-color: #34d399;
+}
+
+.aad-metric:nth-child(4n + 4) {
+    border-left-color: #fbbf24;
+}
+
+.aad-metric:hover {
+    transform: translateY(-3px);
+    border-color: #64748b;
+}
+
+.aad-metric span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #a8b5c7;
+}
+
+.aad-metric h2 {
+    margin: 12px 0 0;
+    color: #f8fafc;
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* SEARCH FIELD */
+
+.aad-content input[type="search"] {
+    display: block;
+    max-width: 450px;
+    width: 100%;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 14px;
+}
+
+.aad-content input::placeholder {
+    color: #94a3b8;
+}
+
+/* DATA TABLES */
+
+.aad-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--aad-border);
+    border-radius: 10px;
+}
+
+.aad-table {
+    width: 100%;
+    min-width: 430px;
+    border-collapse: collapse;
+    color: #dbe4ef;
+    font-size: 13px;
+}
+
+.aad-table th {
+    padding: 15px;
+    background: #263449;
+    color: #cbd5e1;
+    text-align: left;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.aad-table td {
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.aad-table tbody tr:nth-child(even) {
+    background: #ffffff03;
+}
+
+.aad-table tbody tr:hover {
+    background: #6366f110;
+}
+
+.aad-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* PROGRESS INDICATORS */
+
+.aad-panel progress {
+    display: block;
+    height: 14px;
+    width: 100%;
+    margin-top: 24px;
+    border: 0;
+    border-radius: 20px;
+    background: #334155;
+    overflow: hidden;
+    accent-color: #34d399;
+}
+
+.aad-panel progress::-webkit-progress-bar {
+    background: #334155;
+    border-radius: 20px;
+}
+
+.aad-panel progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg, #4f46e5, #34d399
+    );
+    border-radius: 20px;
+}
+
+.aad-panel progress::-moz-progress-bar {
+    background: #34d399;
+    border-radius: 20px;
+}
+
+/* CHART STYLING FOR UPCOMING ANALYTICS */
+
+.aad-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.aad-chart {
+    min-width: 0;
+    width: 100%;
+    height: 320px;
+}
+
+.aad-layout .recharts-default-tooltip {
+    background: #1e293b !important;
+    border: 1px solid #475569 !important;
+    border-radius: 9px;
+    color: white !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .aad-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .aad-content {
+        padding: 20px;
+    }
+
+    .aad-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .aad-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aad-sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--aad-border);
+    }
+
+    .aad-sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aad-topbar {
+        position: relative;
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .aad-content {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .aad-content > h2 {
+        font-size: 25px;
+    }
+
+    .aad-panel {
+        padding: 16px;
+    }
+
+    .aad-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .aad-metric {
+        min-height: 105px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .aad-metric-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aad-topbar h1 {
+        font-size: 19px;
+    }
+
+    .aad-sidebar nav {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aad-layout * {
+        transition: none !important;
+    }
+}
+/* Layout and table corrections */
+body:has(.aad-layout){display:block!important;margin:0!important;padding:0!important;min-width:0!important;}
+#root:has(.aad-layout){width:100%;max-width:none;margin:0;padding:0;text-align:left;}
+.aad-layout .aad-table tbody td{background:#1e293b!important;color:#e2e8f0!important;}
+.aad-layout .aad-table tbody tr:nth-child(even) td{background:#263449!important;}
+.aad-layout .aad-table thead th{background:#334155!important;color:#f8fafc!important;}
+
+/* UEI MIDNIGHT SAPPHIRE THEME */
+.aad-layout .aad-metric:nth-child(4n+1){background:linear-gradient(135deg,#1e3a8a,#172554)!important;border-left-color:#60a5fa!important;}
+.aad-layout .aad-metric:nth-child(4n+2){background:linear-gradient(135deg,#4c1d95,#2e1065)!important;border-left-color:#a78bfa!important;}
+.aad-layout .aad-metric:nth-child(4n+3){background:linear-gradient(135deg,#115e59,#042f2e)!important;border-left-color:#2dd4bf!important;}
+.aad-layout .aad-metric:nth-child(4n+4){background:linear-gradient(135deg,#78350f,#451a03)!important;border-left-color:#fbbf24!important;}
+.aad-layout .aad-metric span{color:#e2e8f0!important;}
+.aad-layout .aad-metric h2{color:#f8fafc!important;}
+.aad-layout .aad-metric{box-shadow:0 6px 18px rgba(0,0,0,.20);}
+
+/* UEI CAMPUS WELCOME BANNER */
+.aad-layout .aad-topbar{background:linear-gradient(90deg,rgba(15,23,42,.98),rgba(15,23,42,.88) 40%,rgba(15,23,42,.35)),url(/uei-campus.png) center right/cover no-repeat!important;min-height:140px;border-bottom:1px solid #334155;}
+.aad-layout .aad-topbar h1{color:#ffffff!important;text-shadow:0 2px 8px #0006;}
+.aad-layout .aad-topbar p{color:#cbd5e1!important;}
+@media(max-width:760px){.aad-layout .aad-topbar{min-height:110px;background-position:center!important;}}
+
+/* UEI PROFESSIONAL METRIC ICONS */
+.aad-layout .aad-metric-label{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.aad-layout .aad-metric-icon{width:38px;height:38px;padding:8px;box-sizing:border-box;border-radius:10px;background:rgba(255,255,255,.12);flex-shrink:0;}
+.aad-layout .aad-metric:nth-child(4n+1) .aad-metric-icon{color:#93c5fd;}
+.aad-layout .aad-metric:nth-child(4n+2) .aad-metric-icon{color:#c4b5fd;}
+.aad-layout .aad-metric:nth-child(4n+3) .aad-metric-icon{color:#5eead4;}
+.aad-layout .aad-metric:nth-child(4n+4) .aad-metric-icon{color:#fcd34d;}
+
+/* UEI PREMIUM SIDEBAR */
+.aad-layout .aad-sidebar{background:linear-gradient(180deg,#111827,#0f172a)!important;border-right:1px solid #334155;}
+.aad-layout .aad-sidebar nav button{background:transparent;color:#cbd5e1;border:1px solid transparent;border-radius:10px;transition:background .2s,color .2s,border-color .2s;}
+.aad-layout .aad-sidebar nav button:hover{background:#1e293b;color:#ffffff;border-color:#334155;}
+.aad-layout .aad-sidebar nav button.active{background:linear-gradient(135deg,#3730a3,#312e81)!important;color:#ffffff!important;border-color:#6366f1;box-shadow:0 4px 12px #0002;}
+.aad-layout .aad-logout:hover{background:#7f1d1d!important;color:#ffffff!important;}
+.aad-layout button:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px;}
+.aad-layout .aad-topbar button{background:linear-gradient(135deg,#4f46e5,#3730a3)!important;color:#ffffff!important;transition:filter .2s;}
+.aad-layout .aad-topbar button:hover{filter:brightness(1.18);}
+
+/* UEI SIDEBAR NAVIGATION ICONS */
+.aad-layout .aad-sidebar nav button,.aad-layout .aad-sidebar>button{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;}
+.aad-layout .aad-nav-icon{width:20px;height:20px;flex-shrink:0;color:#94a3b8;}
+.aad-layout .aad-sidebar nav button.active .aad-nav-icon{color:#c7d2fe;}
+.aad-layout .aad-sidebar button:hover .aad-nav-icon{color:#ffffff;}
+.aad-layout .aad-logout .aad-nav-icon{color:#fda4af;}
+.aad-layout .aad-topbar button{display:flex;align-items:center;justify-content:center;gap:10px;}
+.aad-layout .aad-topbar button .aad-nav-icon{color:#ffffff;}
+.aad-layout .aad-topbar button:disabled{opacity:.65;cursor:wait;}
+
+/* UEI PREMIUM CHART THEME */
+.aad-layout .recharts-wrapper{font-family:inherit;}
+.aad-layout .recharts-cartesian-grid line{stroke:#334155!important;stroke-dasharray:4 4;}
+.aad-layout .recharts-cartesian-axis-tick-value{fill:#cbd5e1!important;font-size:12px;}
+.aad-layout .recharts-cartesian-axis-line,.aad-layout .recharts-cartesian-axis-tick-line{stroke:#475569!important;}
+.aad-layout .recharts-default-tooltip{background:#172033!important;border:1px solid #6366f1!important;border-radius:12px!important;padding:14px!important;box-shadow:0 8px 25px #0005;}
+.aad-layout .recharts-tooltip-label{color:#ffffff!important;font-weight:600;}
+.aad-layout .recharts-legend-item-text{color:#cbd5e1!important;font-size:13px;}
+.aad-layout .recharts-tooltip-cursor{fill:rgba(99,102,241,.09);}
+.aad-layout .recharts-bar-rectangle,.aad-layout .recharts-pie-sector{transition:filter .2s;}
+.aad-layout .recharts-bar-rectangle:hover,.aad-layout .recharts-pie-sector:hover{filter:brightness(1.15);}
+.aad-layout .recharts-responsive-container{min-width:0;}
+
+/* UEI CHART FILTER CONTROLS */
+.aad-layout .aad-chart-filter{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+.aad-layout .aad-chart-filter input,.aad-layout .aad-chart-filter select{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:12px 16px;font-size:14px;}
+.aad-layout .aad-chart-filter input{flex:1;min-width:0;}
+.aad-layout .aad-chart-filter input:focus,.aad-layout .aad-chart-filter select:focus{outline:2px solid #818cf8;outline-offset:2px;}
+.aad-layout .aad-chart-filter input::placeholder{color:#94a3b8;}
+.aad-layout .aad-chart-filter span{color:#94a3b8;font-size:13px;}
+
+/* UEI REPORT DOWNLOAD */
+.aad-layout .aad-report-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin:15px 0;}
+.aad-layout .aad-pdf-btn{background:linear-gradient(135deg,#dc2626,#991b1b)!important;color:#ffffff!important;border:1px solid #f87171;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;transition:filter .2s;}
+.aad-layout .aad-pdf-btn:hover{filter:brightness(1.15);}
+
+/* UEI REPORT DOWNLOAD */
+.aad-layout .aad-report-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin:15px 0;}
+.aad-layout .aad-pdf-btn{background:linear-gradient(135deg,#dc2626,#991b1b)!important;color:#ffffff!important;border:1px solid #f87171;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;transition:filter .2s;}
+.aad-layout .aad-pdf-btn:hover{filter:brightness(1.15);}
+
+/* UEI EXCEL REPORT BUTTON */
+.aad-layout .aad-excel-btn{background:linear-gradient(135deg,#059669,#065f46)!important;color:#ffffff!important;border:1px solid #34d399;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;transition:filter .2s;}
+.aad-layout .aad-excel-btn:hover{filter:brightness(1.15);}
+
+/* UEI CSV REPORT BUTTON */
+.aad-layout .aad-csv-btn{background:linear-gradient(135deg,#0891b2,#155e75)!important;color:#ffffff!important;border:1px solid #22d3ee;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;transition:filter .2s;}
+.aad-layout .aad-csv-btn:hover{filter:brightness(1.15);}

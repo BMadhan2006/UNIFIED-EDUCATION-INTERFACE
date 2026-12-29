@@ -19,7 +19,7 @@ const [loading, setLoading] = useState(true);
     specialization: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadTeachers = async () => {
     try {

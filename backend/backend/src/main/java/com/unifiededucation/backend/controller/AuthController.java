@@ -1,14 +1,16 @@
+
 package com.unifiededucation.backend.controller;
 
-import java.time.LocalDateTime;
-
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.unifiededucation.backend.dto.LoginRequest;
 import com.unifiededucation.backend.dto.LoginResponse;
@@ -18,7 +20,6 @@ import com.unifiededucation.backend.security.JwtService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     @Autowired
@@ -30,42 +31,68 @@ public class AuthController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @PostMapping("/register")
-    public User register(@RequestBody User user) {
+    @PostMapping("/login")
+    public LoginResponse login(
+            @Valid @RequestBody LoginRequest request,
+            BindingResult validation) {
 
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setCreatedAt(LocalDateTime.now());
+        if (request.getUsername() == null
+                || request.getUsername().isBlank()
+                || request.getPassword() == null
+                || request.getPassword().isBlank()) {
 
-        return userRepository.save(user);
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Username and password are required"
+            );
+        }
+
+        if (validation.hasErrors()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid username or password format");
+        }
+
+        User user = userRepository
+                .findByUsername(request.getUsername())
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.UNAUTHORIZED,
+                                "Invalid username or password"
+                        )
+                );
+
+        if (!passwordEncoder.matches(
+                request.getPassword(),
+                user.getPassword())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid username or password"
+            );
+        }
+
+        String role = user.getRole();
+
+        if (role == null || !(
+                role.equals("ADMIN")
+                || role.equals("STUDENT")
+                || role.equals("TEACHER")
+                || role.equals("STAFF")
+                || role.equals("PARENT"))) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Invalid account role"
+            );
+        }
+
+        String token = jwtService.generateToken(
+                user.getUsername()
+        );
+
+        return new LoginResponse(
+                "Login Success",
+                token,
+                role
+        );
     }
-
-@PostMapping("/login")
-public LoginResponse login(@RequestBody LoginRequest request) {
-
-    System.out.println("Username: " + request.getUsername());
-
-    User user = userRepository.findByUsername(request.getUsername())
-            .orElseThrow(() -> new RuntimeException("Invalid username"));
-
-    System.out.println("User Found: " + user.getUsername());
-
-    boolean match = passwordEncoder.matches(request.getPassword(), user.getPassword());
-
-    System.out.println("Password Match: " + match);
-
-    if (!match) {
-        throw new RuntimeException("Invalid password");
-    }
-
-    String token = jwtService.generateToken(user.getUsername());
-
-    System.out.println("Generated Token: " + token);
-
-    // TEMPORARY TEST (No JWT generation)
-   return new LoginResponse(
-        "Login Success",
-        token,
-        user.getRole()
-);
-}
 }

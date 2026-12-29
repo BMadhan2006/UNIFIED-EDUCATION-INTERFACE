@@ -1,4 +1,7 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";import {
+
+import { Link, NavLink, useNavigate } from "react-router-dom";
+
+import {
   FaTachometerAlt,
   FaUserGraduate,
   FaChalkboardTeacher,
@@ -11,32 +14,34 @@ import { Link, NavLink, useNavigate } from "react-router-dom";import {
   FaBookOpen,
   FaClipboardList,
   FaSignOutAlt,
+  FaUserCircle,
+  FaFileAlt,
+  FaCog,
+  FaInfoCircle,
+  FaUserPlus,
+  FaPhoneAlt,
+  FaBriefcase,
 } from "react-icons/fa";
 
 import "../styles/sidebar.css";
-import { FaUserCircle } from "react-icons/fa";
-import { FaFileAlt } from "react-icons/fa";
-import { FaCog } from "react-icons/fa";
-import { FaInfoCircle } from "react-icons/fa";
-import { FaUserPlus } from "react-icons/fa";
-import { FaPhoneAlt } from "react-icons/fa";
-import { FaBriefcase } from "react-icons/fa";
+
 function Sidebar() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-const handleLogout = () => {
-  const confirmLogout = window.confirm(
-    "Are you sure you want to logout?"
-  );
+  const handleLogout = () => {
+    const confirmLogout = window.confirm(
+      "Are you sure you want to logout?"
+    );
 
-  if (confirmLogout) {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    localStorage.removeItem("profileImage");
+    if (confirmLogout) {
+      sessionStorage.removeItem("token");
+      sessionStorage.removeItem("role");
+      sessionStorage.removeItem("profileImage");
 
-    navigate("/");
-  }
-};
+      navigate("/");
+    }
+  };
+
   return (
     <div className="sidebar">
       <h2 className="logo">🎓 UEI</h2>
@@ -52,11 +57,12 @@ const handleLogout = () => {
       <Link to="/teachers">
         <FaChalkboardTeacher /> Teachers
       </Link>
-      
-<Link to="/placement">
-    <FaBriefcase />
-    <span>Placement</span>
-</Link>
+
+      <Link to="/placement">
+        <FaBriefcase />
+        <span>Placement</span>
+      </Link>
+
       <Link to="/courses">
         <FaBook /> Courses
       </Link>
@@ -84,9 +90,10 @@ const handleLogout = () => {
       <Link to="/notifications">
         <FaBell /> Notifications
       </Link>
-      <Link to="/assignment">
-    <FaBookOpen /> Assignments
-</Link>
+
+      <Link to="/assignments">
+        <FaBookOpen /> Assignments
+      </Link>
 
       <Link to="/fees">
         <FaMoneyBill /> Fees
@@ -97,39 +104,51 @@ const handleLogout = () => {
       </Link>
 
       <div
-  onClick={handleLogout}
-  style={{
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    padding: "12px",
-    color: "white",
-  }}
->
-  <FaSignOutAlt />
-  Logout
-</div>
+        onClick={handleLogout}
+        style={{
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          padding: "12px",
+          color: "white",
+        }}
+      >
+        <FaSignOutAlt />
+        Logout
+      </div>
+
       <Link to="/profile">
-  <FaUserCircle /> Profile
-</Link>
-<NavLink to="/reports">
-  <FaFileAlt />
-  <span>Reports</span>
-</NavLink>
-<Link to="/settings">
-  <FaCog /> Settings
-</Link>
-<Link to="/about">
-    <FaInfoCircle /> About
-</Link>
-<Link to="/admission-management">
-  <FaUserPlus /> Admission Management
-</Link>
-<Link to="/contact">
-  <FaPhoneAlt />
-  <span>Contact Us</span>
-</Link>
+        <FaUserCircle /> Profile
+      </Link>
+
+      <NavLink to="/reports">
+        <FaFileAlt />
+        <span>Reports</span>
+      </NavLink>
+
+      {sessionStorage.getItem("role") === "ADMIN" && (
+        <Link to="/activation-management">
+          <FaUserPlus /> Account Activation
+        </Link>
+      )}
+
+      <Link to="/settings">
+        <FaCog /> Settings
+      </Link>
+
+      <Link to="/about">
+        <FaInfoCircle /> About
+      </Link>
+
+      <Link to="/admission-management">
+        <FaUserPlus /> Admission Management
+      </Link>
+
+      <Link to="/contact">
+        <FaPhoneAlt />
+        <span>Contact Us</span>
+      </Link>
     </div>
   );
 }

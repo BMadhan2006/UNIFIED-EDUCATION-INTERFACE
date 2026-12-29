@@ -1,28 +1,29 @@
+
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
 function MyNotifications() {
   const [notifications, setNotifications] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
+    const loadNotifications = async () => {
+      try {
+        const response = await api.get("/notifications", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        setNotifications(response.data);
+      } catch (error) {
+        console.error("Error loading notifications:", error);
+      }
+    };
+
     loadNotifications();
-  }, []);
-
-  const loadNotifications = async () => {
-    try {
-      const response = await api.get("/notifications", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      setNotifications(response.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  }, [token]);
 
   return (
     <div

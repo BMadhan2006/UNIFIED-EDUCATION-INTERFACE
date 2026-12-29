@@ -17,7 +17,7 @@ function Attendance() {
     status: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadAttendance = async () => {
   try {

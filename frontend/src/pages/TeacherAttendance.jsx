@@ -5,7 +5,7 @@ function TeacherAttendance() {
 
   const [attendance, setAttendance] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadAttendance();

@@ -5,7 +5,7 @@ function TeacherNotifications() {
 
   const [notifications, setNotifications] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadNotifications();

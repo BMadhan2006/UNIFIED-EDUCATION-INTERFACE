@@ -19,7 +19,7 @@ function Examinations() {
     department: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadExaminations = async () => {
     try {

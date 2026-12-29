@@ -1,243 +1,119 @@
-# 🎓 Unified Education Interface
+# Unified Education Interface (UEI)
 
-A comprehensive Education Management System developed using **React.js**, **Spring Boot**, **MySQL**, and **MongoDB**. This project provides a unified platform for managing students, teachers, courses, attendance, examinations, assignments, library, fees, placements, and admissions.
+An AI-enabled Smart Campus Management System developed
+using React, Java Spring Boot, MySQL and Machine Learning.
 
-## 📌 Project Overview
+## Features
 
-The Unified Education Interface is designed to simplify educational institution management by integrating multiple academic and administrative modules into a single platform.
+- Advanced Administrator Dashboard
+- Student, Staff and Parent Portals
+- Attendance and Academic Performance Analytics
+- Course and Enrollment Management
+- Fee, Library, Examination and Placement Management
+- PDF, Excel and CSV Report Export
+- Role-Based Authentication
+- Account Registration and Activation
 
-## 🚀 Features
+## AI/ML Integration
 
-### 👨‍🎓 Student Management
-- Add, Edit, Delete Students
-- Student Profile Management
-- Student Dashboard
+### NLP Education Assistant
+Local intent-matching chatbot providing educational
+guidance and contextual academic information.
 
-### 👨‍🏫 Teacher Management
-- Teacher Profile Management
-- Teacher Dashboard
-- Course Allocation
+### Placement Readiness
+Rule-based academic readiness scoring using:
+- 60% average marks
+- 40% attendance
 
-### 📚 Course Management
-- Add Courses
-- Update Courses
-- Delete Courses
+### Student Performance Prediction
+Linear Regression model trained using Python and
+scikit-learn to estimate external assessment marks.
 
-### 📝 Attendance Management
-- Mark Attendance
-- View Attendance Records
+| Metric | Result |
+|---|---:|
+| Dataset records | 5,048 |
+| Training records | 4,040 |
+| Testing records | 1,008 |
+| Baseline MAE | 8.5362 |
+| Model MAE | 7.4378 |
+| RMSE | 9.1859 |
+| R-squared | 0.2216 |
+| Relative MAE reduction | 12.87% |
 
-### 📊 Marks Management
-- Internal Marks
-- Examination Results
-- Student Performance
+The model provides experimental academic guidance,
+not guaranteed examination results.
 
-### 📅 Timetable Management
-- Class Timetable
-- Teacher Timetable
+## Technology Stack
 
-### 📖 Library Management
-- Library Book Records
-- Issue & Return Management
+- Frontend: React, Vite, Axios, Recharts
+- Backend: Java 21, Spring Boot, Spring Security
+- Database: MySQL
+- ORM: Spring Data JPA, Hibernate
+- AI/ML: Python, scikit-learn, NumPy
+- Authentication: JWT and BCrypt
 
-### 💰 Fee Management
-- Student Fee Details
-- Fee Status
+## Security
 
-### 📄 Assignment Management
-- Upload Assignments
-- Assignment Tracking
+- Role-based authorization
+- JWT signature and expiration validation
+- External signing-key configuration
+- Restricted database account
+- CORS configuration
+- Global exception handling
+- Hibernate schema validation
 
-### 📢 Notifications
-- Institute Announcements
-- Student Notifications
-- Teacher Notifications
+## Testing Results
 
-### 🎯 Placement Management
-- Placement Records
-- Company Information
+| Test Suite | Passed |
+|---|---:|
+| Role-based access | 28/28 |
+| JWT security | 13/13 |
+| Exception handling | 38/38 |
+| AI/ML features | 17/17 |
+| Total | 96/96 |
 
-### 🎓 Admission Management
-- Admission Form
-- Admission Records
-- Admission Dashboard
+These results describe the verified local prototype.
 
-### 📈 Reports
-- Academic Reports
-- Student Reports
+## Local Setup
 
-### ⚙️ Admin Features
-- Dashboard
-- User Management
-- System Settings
-
----
-
-# 🛠️ Technology Stack
-
-## Frontend
-- React.js
-- React Router
-- Axios
-- HTML5
-- CSS3
-- JavaScript
-
-## Backend
-- Java
-- Spring Boot
-- Spring Security
-- JWT Authentication
+Requirements:
+- Java 21
 - Maven
-
-## Database
+- Node.js and npm
+- Python
 - MySQL
-- MongoDB
 
-## Tools
-- Visual Studio Code
-- Postman
-- Git
-- GitHub
+Configure an authorized UEI MySQL database and
+private signing key before starting the backend.
 
----
+Start backend:
 
-# 📂 Project Structure
+    python scripts/start_backend.py
 
-```
-Unified-Education-Interface
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
-├── backend/
-│   ├── src/
-│   ├── pom.xml
-│   └── application.properties
-│
-├── database/
-├── assets/
-├── docs/
-└── README.md
-```
+Start frontend:
 
----
+    cd frontend
+    npm install
+    npm run dev
 
-# ▶️ How to Run
+Frontend: http://localhost:5173
+Backend: http://localhost:8081
 
-## Clone Repository
+Configure VITE_API_BASE_URL in your local frontend
+environment file.
 
-```bash
-git clone https://github.com/BMadhan2006/Unified-Education-Interface.git
-```
+Private credentials and database backups are excluded
+from this repository.
 
-## Frontend
+## Future Enhancements
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+- Cloud deployment
+- HTTPS and production security review
+- Improved machine learning models
+- Automated end-to-end testing
+- Mobile responsiveness and accessibility
 
-Frontend runs at:
+## Developer
 
-```
-http://localhost:5173
-```
-
----
-
-## Backend
-
-```bash
-cd backend
-mvn spring-boot:run
-```
-
-Backend runs at:
-
-```
-http://localhost:8081
-```
-
----
-
-# 🗄️ Database Configuration
-
-Configure the following in `application.properties`:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/unified_education_interface
-spring.datasource.username=root
-spring.datasource.password=your_password
-
-spring.data.mongodb.uri=mongodb://localhost:27017/unified_education_interface
-```
-
----
-
-# 📷 Project Modules
-
-- Login
-- Dashboard
-- Students
-- Teachers
-- Courses
-- Enrollments
-- Attendance
-- Marks
-- Examinations
-- Timetable
-- Assignments
-- Library
-- Fees
-- Notifications
-- Admissions
-- Placement
-- Reports
-- Settings
-- Contact Us
-
----
-
-# 🔐 Authentication
-
-- JWT Authentication
-- Spring Security
-- Role-Based Access Control
-
----
-
-# 📌 Future Enhancements
-
-- AI Chatbot
-- Online Examination
-- Parent Portal
-- Mobile Application
-- Cloud Deployment
-- Email Notifications
-- SMS Notifications
-- Analytics Dashboard
-
----
-
-# 👨‍💻 Developer
-
-**Madhan B**
-
-B.E. Computer Science and Engineering (Artificial Intelligence & Machine Learning)
-
-V.S.B Engineering College, Karur
-
-GitHub:
-https://github.com/BMadhan2006
-
----
-
-# 📄 License
-
-This project is developed for educational and learning purposes.
-
-© 2026 Madhan B. All Rights Reserved.
+Madhan B
+Computer Science Engineering (AI & ML)

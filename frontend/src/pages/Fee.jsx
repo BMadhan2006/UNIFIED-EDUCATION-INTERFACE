@@ -1,3 +1,4 @@
+import FeeAnalytics from "../components/FeeAnalytics";
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import Footer from "../components/Footer";
@@ -20,7 +21,7 @@ function Fee() {
     paymentStatus: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadFees = async () => {
   try {
@@ -231,6 +232,7 @@ return (
 >
   Fee Management
 </h1>
+      <FeeAnalytics fees={fees} />
       <input
   type="text"
   placeholder="Search Fee..."

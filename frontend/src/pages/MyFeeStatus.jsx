@@ -4,7 +4,7 @@ import api from "../services/api";
 function MyFeeStatus() {
   const [fees, setFees] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadFees();

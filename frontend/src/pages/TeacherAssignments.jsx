@@ -4,7 +4,7 @@ import api from "../services/api";
 function TeacherAssignments() {
   const [assignments, setAssignments] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadAssignments();

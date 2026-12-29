@@ -14,7 +14,7 @@ const percentage =
     ? ((presentClasses / totalClasses) * 100).toFixed(1)
     : 0;
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadAttendance();

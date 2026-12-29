@@ -19,7 +19,7 @@ const [loading, setLoading] = useState(true);
     status: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadEnrollments = async () => {
     try {

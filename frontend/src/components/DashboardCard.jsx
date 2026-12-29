@@ -1,25 +1,5 @@
-import { useEffect, useState } from "react";
 
 function DashboardCard({ title, value, icon, color }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-
-    const timer = setInterval(() => {
-      start++;
-
-      if (start >= value) {
-        start = value;
-        clearInterval(timer);
-      }
-
-      setCount(start);
-    }, 30);
-
-    return () => clearInterval(timer);
-  }, [value]);
-
   return (
     <div
       style={{
@@ -53,7 +33,7 @@ function DashboardCard({ title, value, icon, color }) {
             color: "white",
           }}
         >
-          {count}
+          {Number(value ?? 0).toLocaleString("en-IN")}
         </h1>
       </div>
 

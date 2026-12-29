@@ -5,7 +5,7 @@ function TeacherTimetable() {
   const [timetable, setTimetable] = useState([]);
   const [search, setSearch] = useState("");
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadTimetable();

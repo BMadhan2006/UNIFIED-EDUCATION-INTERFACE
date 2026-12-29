@@ -18,7 +18,7 @@ function Assignment() {
     status: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadAssignments = async () => {
   try {

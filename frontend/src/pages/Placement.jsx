@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import Loading from "../components/Loading";
 
 function Placement() {
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const [loading, setLoading] = useState(true);
 

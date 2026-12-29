@@ -21,7 +21,7 @@ const [loading, setLoading] = useState(true);
     address: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
  const loadStudents = async () => {
   try {

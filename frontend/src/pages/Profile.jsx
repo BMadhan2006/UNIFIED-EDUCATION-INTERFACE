@@ -12,7 +12,7 @@ function Profile() {
   });
 
   const [image, setImage] = useState(
-  localStorage.getItem("profileImage") || null
+  sessionStorage.getItem("profileImage") || null
 );
   const handleImage = (e) => {
   const file = e.target.files[0];
@@ -23,7 +23,7 @@ function Profile() {
 
   reader.onloadend = () => {
     setImage(reader.result);
-    localStorage.setItem("profileImage", reader.result);
+    sessionStorage.setItem("profileImage", reader.result);
   };
 
   reader.readAsDataURL(file);

@@ -19,7 +19,7 @@ function Marks() {
     grade: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadMarks();

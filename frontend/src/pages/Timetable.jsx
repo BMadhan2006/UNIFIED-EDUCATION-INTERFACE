@@ -20,7 +20,7 @@ function Timetable() {
     classroom: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadTimetables = async () => {
   try {

@@ -5,7 +5,7 @@ function TeacherCourses() {
 
   const [courses, setCourses] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadCourses();

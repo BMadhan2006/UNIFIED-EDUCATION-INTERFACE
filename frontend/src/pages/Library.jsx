@@ -19,7 +19,7 @@ function Library() {
     publisher: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadBooks = async () => {
     try {

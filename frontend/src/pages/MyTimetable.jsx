@@ -4,7 +4,7 @@ import api from "../services/api";
 function MyTimetable() {
   const [timetable, setTimetable] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     loadTimetable();

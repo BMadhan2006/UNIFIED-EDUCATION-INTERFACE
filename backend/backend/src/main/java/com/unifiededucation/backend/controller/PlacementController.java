@@ -2,7 +2,6 @@ package com.unifiededucation.backend.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,7 +16,6 @@ import com.unifiededucation.backend.service.PlacementService;
 
 @RestController
 @RequestMapping("/api/placements")
-@CrossOrigin(origins = "*")
 public class PlacementController {
 
     private final PlacementService service;

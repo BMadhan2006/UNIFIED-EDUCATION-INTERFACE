@@ -1,28 +1,29 @@
+
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
 function MyLibrary() {
   const [books, setBooks] = useState([]);
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
+    const loadBooks = async () => {
+      try {
+        const response = await api.get("/library", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        setBooks(response.data);
+      } catch (error) {
+        console.error("Error loading books:", error);
+      }
+    };
+
     loadBooks();
-  }, []);
-
-  const loadBooks = async () => {
-    try {
-      const response = await api.get("/library", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      setBooks(response.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  }, [token]);
 
   return (
     <div

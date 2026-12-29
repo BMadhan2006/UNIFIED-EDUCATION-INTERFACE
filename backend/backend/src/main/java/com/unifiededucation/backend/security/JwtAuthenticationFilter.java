@@ -1,14 +1,18 @@
+
 package com.unifiededucation.backend.security;
 
 import java.io.IOException;
-import java.util.Collections;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
+import io.jsonwebtoken.JwtException;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -21,6 +25,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private CustomUserDetailsService userDetailsService;
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -28,31 +35,60 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        String authHeader = request.getHeader("Authorization");
+        String authHeader =
+                request.getHeader("Authorization");
 
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+        if (authHeader != null
+                && authHeader.startsWith("Bearer ")
+                && SecurityContextHolder.getContext()
+                        .getAuthentication() == null) {
 
             String token = authHeader.substring(7);
 
             try {
 
-                String username = jwtService.extractUsername(token);
+                String username =
+                        jwtService.extractUsername(token);
 
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(
-                                username,
-                                null,
-                                Collections.singletonList(
-                                        new SimpleGrantedAuthority("ROLE_USER")));
+                if (username != null
+                        && !username.isBlank()) {
 
-                SecurityContextHolder.getContext().setAuthentication(authentication);
+                    UserDetails userDetails =
+                            userDetailsService
+                                    .loadUserByUsername(username);
 
-                System.out.println("JWT VALID: " + username);
+                    if (jwtService.validateToken(
+                            token,
+                            userDetails.getUsername())
+                            && userDetails.isEnabled()
+                            && userDetails.isAccountNonLocked()
+                            && userDetails.isAccountNonExpired()
+                            && userDetails.isCredentialsNonExpired()) {
 
-            } catch (Exception e) {
+                        UsernamePasswordAuthenticationToken
+                                authentication =
+                                new UsernamePasswordAuthenticationToken(
+                                        userDetails,
+                                        null,
+                                        userDetails.getAuthorities()
+                                );
 
-                System.out.println("JWT ERROR");
-                e.printStackTrace();
+                        authentication.setDetails(
+                                new WebAuthenticationDetailsSource()
+                                        .buildDetails(request)
+                        );
+
+                        SecurityContextHolder
+                                .getContext()
+                                .setAuthentication(authentication);
+                    }
+                }
+
+            } catch (JwtException
+                    | IllegalArgumentException
+                    | UsernameNotFoundException exception) {
+
+                SecurityContextHolder.clearContext();
             }
         }
 

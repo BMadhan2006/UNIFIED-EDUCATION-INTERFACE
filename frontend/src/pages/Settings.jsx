@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 
 function Settings() {
   const [darkMode, setDarkMode] = useState(false);
-  console.log(localStorage.getItem("username"));
+  console.log(sessionStorage.getItem("username"));
   return (
     <div
       style={{
@@ -29,12 +29,12 @@ function Settings() {
 
         <p>
           <strong>Name:</strong>{" "}
-          {localStorage.getItem("username") || "Not Available"}
+          {sessionStorage.getItem("username") || "Not Available"}
         </p>
 
         <p>
           <strong>Role:</strong>{" "}
-          {localStorage.getItem("role") || "Administrator"}
+          {sessionStorage.getItem("role") || "Administrator"}
         </p>
 
         <p>

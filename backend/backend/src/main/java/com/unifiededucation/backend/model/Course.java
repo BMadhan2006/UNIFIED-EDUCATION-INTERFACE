@@ -1,5 +1,9 @@
+
 package com.unifiededucation.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,13 +26,18 @@ public class Course {
     private String department;
     private String teacherName;
 
+    @JsonIgnore
+    @Column(name = "teacher_ref_id")
+    private Long teacherRefId;
+
     public Course() {
     }
 
-    public Course(Long id, String courseCode, String courseName,
-                  String description, Integer credits,
-                  Integer semester, String department,
-                  String teacherName) {
+    public Course(Long id, String courseCode,
+                  String courseName, String description,
+                  Integer credits, Integer semester,
+                  String department, String teacherName) {
+
         this.id = id;
         this.courseCode = courseCode;
         this.courseName = courseName;
@@ -101,5 +110,13 @@ public class Course {
 
     public void setTeacherName(String teacherName) {
         this.teacherName = teacherName;
+    }
+
+    public Long getTeacherRefId() {
+        return teacherRefId;
+    }
+
+    public void setTeacherRefId(Long teacherRefId) {
+        this.teacherRefId = teacherRefId;
     }
 }

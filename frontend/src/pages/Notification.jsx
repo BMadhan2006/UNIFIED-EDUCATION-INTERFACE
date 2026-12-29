@@ -18,7 +18,7 @@ function Notification() {
     priority: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadNotifications = async () => {
   try {

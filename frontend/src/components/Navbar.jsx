@@ -7,9 +7,9 @@ import "../styles/navbar.css";
 function Navbar() {
   const navigate = useNavigate();
 
-  const profileImage = localStorage.getItem("profileImage");
-  const username = localStorage.getItem("username");
-  const role = localStorage.getItem("role");
+  const profileImage = sessionStorage.getItem("profileImage");
+  const username = sessionStorage.getItem("username");
+  const role = sessionStorage.getItem("role");
 
   const displayRole =
     role === "ADMIN"
@@ -24,7 +24,7 @@ function Navbar() {
 
   const loadNotifications = async () => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       const response = await api.get("/notifications", {
         headers: {

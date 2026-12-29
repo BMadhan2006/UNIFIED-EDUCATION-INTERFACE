@@ -14,7 +14,7 @@ function AdmissionManagement() {
 
   const loadAdmissions = async () => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       const response = await api.get("/admissions", {
         headers: {
@@ -30,7 +30,7 @@ function AdmissionManagement() {
 
   const approveAdmission = async (id) => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       await api.put(
         `/admissions/${id}/approve`,
@@ -50,7 +50,7 @@ function AdmissionManagement() {
 
   const rejectAdmission = async (id) => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       await api.put(
         `/admissions/${id}/reject`,
@@ -70,7 +70,7 @@ function AdmissionManagement() {
 
   const deleteAdmission = async (id) => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       if (!window.confirm("Delete this admission?")) return;
 

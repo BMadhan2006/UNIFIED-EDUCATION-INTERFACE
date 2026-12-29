@@ -27,6 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
+        <uei.build.directory>${project.basedir}/target</uei.build.directory>
 		<java.version>21</java.version>
 	</properties>
 	<dependencies>
@@ -34,10 +35,7 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-mongodb</artifactId>
-		</dependency>
+		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
@@ -100,6 +98,7 @@
 	</dependencies>
 
 	<build>
+        <directory>${uei.build.directory}</directory>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

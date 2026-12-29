@@ -17,7 +17,7 @@ const [loading, setLoading] = useState(true);
     teacherName: "",
   });
 
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const loadCourses = async () => {
     try {

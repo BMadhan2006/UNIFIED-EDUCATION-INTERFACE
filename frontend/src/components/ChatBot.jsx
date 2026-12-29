@@ -1,7 +1,8 @@
+import { getAssistantReply } from "../utils/assistantEngine";
 import { useState, useRef, useEffect } from "react";
 import { FaRobot } from "react-icons/fa";
 
-function ChatBot() {
+function ChatBot({ role = "ADMIN", context = {} }) {
   const [open, setOpen] = useState(false);
 
   const [messages, setMessages] = useState([
@@ -20,43 +21,6 @@ useEffect(() => {
   });
 }, [messages]);
   
-const getReply = (msg) => {
-  msg = msg.toLowerCase().trim();
-
-  if (msg.includes("hi") || msg.includes("hello") || msg.includes("hey"))
-    return "Hello 👋 Welcome to Unified Education Interface.";
-
-  if (msg.includes("admission"))
-    return "Admissions are currently open. Please fill the Admission Form.";
-
-  if (msg.includes("course"))
-    return "We offer CSE, AI & ML, IT, ECE, Mechanical and Civil Engineering.";
-
-  if (msg.includes("fee"))
-    return "Please visit the Fees Module for payment details.";
-
-  if (msg.includes("attendance"))
-    return "Attendance details are available in the Attendance Module.";
-
-  if (
-    msg.includes("mark") ||
-    msg.includes("marks") ||
-    msg.includes("result") ||
-    msg.includes("score")
-  )
-    return "Marks are available in the Marks Management Module.";
-
-  if (msg.includes("teacher"))
-    return "Teacher information is available in the Teachers Module.";
-
-  if (msg.includes("library"))
-    return "Library contains books, journals and digital resources.";
-
-  if (msg.includes("contact"))
-    return "Email: info@uei.edu\nPhone: +91 9876543210";
-
-  return "Sorry, I couldn't understand. Try asking about Admission, Courses, Fees, Attendance, Marks, Teachers or Library.";
-};
 
   const sendMessage = () => {
     if (!input.trim()) return;
@@ -68,10 +32,10 @@ const getReply = (msg) => {
 
     const botMessage = {
       sender: "bot",
-      text: getReply(input),
+      text: getAssistantReply(input, role, context),
     };
 
-    setMessages([...messages, userMessage, botMessage]);
+    setMessages(previous => [...previous, userMessage, botMessage]);
     setInput("");
   };
 
@@ -128,7 +92,7 @@ const getReply = (msg) => {
             <div>
               <div>UEI Assistant</div>
               <small style={{ color: "#DBEAFE" }}>
-                AI Education Chatbot
+                NLP Education Assistant
               </small>
             </div>
           </div>
