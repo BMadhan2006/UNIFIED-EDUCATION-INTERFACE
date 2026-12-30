@@ -1,7 +1,7 @@
 # 🎓 Unified Education Interface
 
 A comprehensive Education Management System developed using **React.js**, **Spring Boot**, **MySQL**, and **MongoDB**. This project provides a unified platform for managing students, teachers, courses, attendance, examinations, assignments, library, fees, placements, and admissions.
-
+deployed :https://unified-education-interface-az75.vercel.app/?utm_source=chatgpt.com
 ## 📌 Project Overview
 
 The Unified Education Interface is designed to simplify educational institution management by integrating multiple academic and administrative modules into a single platform.
