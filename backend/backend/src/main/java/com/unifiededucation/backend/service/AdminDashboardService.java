@@ -107,8 +107,8 @@ public class AdminDashboardService {
                     AS examinations,
                 (SELECT COUNT(*) FROM fees)
                     AS fees,
-                (SELECT COUNT(*) FROM library)
-                    AS library,
+                (SELECT COUNT(*) FROM `library`)
+                    AS `library`,
                 (SELECT COUNT(*) FROM admissions)
                     AS admissions,
                 (SELECT COUNT(*) FROM placements)
@@ -323,7 +323,7 @@ public class AdminDashboardService {
                     OR available_quantity > quantity
                     THEN 1 END) AS invalidRecords
 
-            FROM library
+            FROM `library`
             """);
     }
 
